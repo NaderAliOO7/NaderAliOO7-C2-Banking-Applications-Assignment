@@ -104,7 +104,55 @@ while (running)
     }
     else if (choice == "3")
     {
-        // Story 1.4
+        Console.Write("How many banknotes? ");
+        string? countText = Console.ReadLine();
+
+        if (!int.TryParse(countText, out int count) || count <= 0)
+        {
+            Console.WriteLine("Invalid number of banknotes. No deposit was made.");
+        }
+        else
+        {
+            decimal depositTotal = 0m;
+            int accepted200 = 0;
+            int accepted100 = 0;
+
+            for (int i = 1; i <= count; i++)
+            {
+                Console.Write($"Banknote {i}: ");
+                string? noteText = Console.ReadLine();
+
+                if (noteText != "100" && noteText != "200")
+                {
+                    Console.WriteLine("Rejected. Only 100 and 200 EGP are accepted.");
+                    continue;
+                }
+
+                int note = int.Parse(noteText);
+
+                if (depositTotal + note > 20000)
+                {
+                    Console.WriteLine("Deposit limit reached. No more banknotes accepted.");
+                    break;
+                }
+
+                depositTotal += note;
+                if (note == 200) accepted200++; else accepted100++;
+            }
+
+            if (depositTotal == 0)
+            {
+                Console.WriteLine("No deposit was made.");
+            }
+            else
+            {
+                balance += depositTotal;
+                totalDeposited += depositTotal;
+                notes200 += accepted200;
+                notes100 += accepted100;
+                Console.WriteLine($"Deposited: {depositTotal:N2} EGP");
+            }
+        }
     }
     else if (choice == "4")
     {
