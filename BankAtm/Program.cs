@@ -81,7 +81,7 @@ while (running)
         }
         else
         {
-            
+
             int need200 = (int)(amount / 200);
             if (need200 > notes200) need200 = notes200;
             decimal rest = amount - need200 * 200;
@@ -157,7 +157,20 @@ while (running)
     else if (choice == "4")
     {
         running = false;
+        Console.WriteLine("===== SESSION SUMMARY =====");
+        Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+        Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+        Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+        Console.WriteLine($"Final balance   : {balance:N2} EGP");
+
+        string status;
+        if (balance > openingBalance) status = "Increased";
+        else if (balance < openingBalance) status = "Decreased";
+        else status = "Unchanged";
+        Console.WriteLine($"Balance status  : {status}");
     }
+
+
     else
     {
         Console.WriteLine("Invalid choice. Please try again.");
