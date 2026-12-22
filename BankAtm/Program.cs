@@ -52,7 +52,55 @@ while (running)
     }
     else if (choice == "2")
     {
-        // Story 1.3
+        Console.Write("Amount to withdraw: ");
+        string? text = Console.ReadLine();
+
+        if (!decimal.TryParse(text, out decimal amount))
+        {
+            Console.WriteLine("Invalid amount.");
+        }
+        else if (amount % 100 != 0)
+        {
+            Console.WriteLine("Amount must be a multiple of 100.");
+        }
+        else if (amount < 100)
+        {
+            Console.WriteLine("Minimum withdrawal is 100 EGP.");
+        }
+        else if (amount > 5000)
+        {
+            Console.WriteLine("Maximum per withdrawal is 5,000 EGP.");
+        }
+        else if (amount > balance)
+        {
+            Console.WriteLine("Insufficient balance.");
+        }
+        else if (amount > dailyLimit - dailyWithdrawn)
+        {
+            Console.WriteLine("Daily withdrawal limit exceeded.");
+        }
+        else
+        {
+            
+            int need200 = (int)(amount / 200);
+            if (need200 > notes200) need200 = notes200;
+            decimal rest = amount - need200 * 200;
+            int need100 = (int)(rest / 100);
+
+            if (need100 > notes100)
+            {
+                Console.WriteLine("The ATM cannot provide this exact amount.");
+            }
+            else
+            {
+                notes200 -= need200;
+                notes100 -= need100;
+                balance -= amount;
+                dailyWithdrawn += amount;
+                totalWithdrawn += amount;
+                Console.WriteLine($"Take: {need200} x 200, {need100} x 100");
+            }
+        }
     }
     else if (choice == "3")
     {
