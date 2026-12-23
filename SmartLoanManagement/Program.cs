@@ -158,3 +158,10 @@ string cheaperPlan;
 if (flatRepayment < reducingRepayment) cheaperPlan = "Flat Interest";
 else if (reducingRepayment < flatRepayment) cheaperPlan = "Reducing Balance";
 else cheaperPlan = "Both plans cost the same";
+
+// ========== FINANCIAL ASSESSMENT ==========
+decimal disposableIncome = income - expenses - debts;
+decimal currentDti = debts / income * 100;
+decimal totalDebtAfter = debts + reducingInstallment;
+decimal updatedDti = totalDebtAfter / income * 100;
+decimal remainingIncome = income - expenses - totalDebtAfter;
