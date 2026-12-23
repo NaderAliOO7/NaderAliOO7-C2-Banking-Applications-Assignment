@@ -96,3 +96,65 @@ if (employmentStart.AddMonths(employmentMonths) > appDate)
 {
     employmentMonths--;
 }
+
+
+// ========== FINANCING PLANS ==========
+decimal flatInterest = Math.Round(amount * annualRate / 100m * months / 12m, 2, MidpointRounding.AwayFromZero);
+decimal flatRepayment = amount + flatInterest;
+decimal flatInstallment = Math.Round(flatRepayment / months, 2, MidpointRounding.AwayFromZero);
+
+decimal r = annualRate / 100m / 12m;
+decimal reducingInstallment;
+
+if (r == 0m)
+{
+    reducingInstallment = amount / months;
+}
+else
+{
+    decimal factor = 1m;
+    for (int i = 0; i < months; i++)
+    {
+        factor *= (1 + r);
+    }
+    reducingInstallment = amount * r * factor / (factor - 1);
+}
+
+reducingInstallment = Math.Round(reducingInstallment, 2, MidpointRounding.AwayFromZero);
+
+
+// ========== REPAYMENT SCHEDULE ==========
+string schedule = "";
+decimal opening = amount;
+decimal reducingInterest = 0m;
+
+for (int i = 1; i <= months; i++)
+{
+    decimal interest = Math.Round(opening * r, 2, MidpointRounding.AwayFromZero);
+    decimal payment = reducingInstallment;
+    if (i == months)
+    {
+        payment = opening + interest;
+    }
+    decimal principal = payment - interest;
+    decimal closing = opening - principal;
+    DateTime dueDate = appDate.AddMonths(i);
+
+    reducingInterest += interest;
+    schedule += $"{i,-5}{dueDate:dd/MM/yyyy}  {opening,16:N2}{payment,14:N2}{interest,12:N2}{principal,14:N2}{closing,16:N2}" + Environment.NewLine;
+
+    opening = closing;
+}
+
+decimal reducingRepayment = amount + reducingInterest;
+
+
+// ========== COMPARISON ==========
+decimal installmentDiff = Math.Abs(flatInstallment - reducingInstallment);
+decimal interestDiff = Math.Abs(flatInterest - reducingInterest);
+decimal repaymentDiff = Math.Abs(flatRepayment - reducingRepayment);
+
+string cheaperPlan;
+if (flatRepayment < reducingRepayment) cheaperPlan = "Flat Interest";
+else if (reducingRepayment < flatRepayment) cheaperPlan = "Reducing Balance";
+else cheaperPlan = "Both plans cost the same";
