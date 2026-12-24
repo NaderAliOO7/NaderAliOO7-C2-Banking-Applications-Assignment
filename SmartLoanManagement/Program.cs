@@ -165,3 +165,30 @@ decimal currentDti = debts / income * 100;
 decimal totalDebtAfter = debts + reducingInstallment;
 decimal updatedDti = totalDebtAfter / income * 100;
 decimal remainingIncome = income - expenses - totalDebtAfter;
+
+
+// ========== ELIGIBILITY AND RISK ==========
+string reasons = "";
+
+if (age < 21 || age > 60)
+    reasons += "Customer age must be between 21 and 60 years." + Environment.NewLine;
+if (income < 5000m)
+    reasons += "Monthly net income must be at least 5,000.00 EGP." + Environment.NewLine;
+if (employmentMonths < 6)
+    reasons += "Employment duration must be at least 6 completed months." + Environment.NewLine;
+if (months < 6 || months > 60)
+    reasons += "Financing duration must be between 6 and 60 months." + Environment.NewLine;
+if (amount > 500000m)
+    reasons += "Requested financing amount must not exceed 500,000.00 EGP." + Environment.NewLine;
+if (updatedDti > 40m)
+    reasons += "Updated debt-to-income ratio must not exceed 40.00%." + Environment.NewLine;
+if (remainingIncome < 2000m)
+    reasons += "Remaining monthly income must be at least 2,000.00 EGP." + Environment.NewLine;
+
+bool approved = reasons == "";
+
+string riskLevel;
+if (updatedDti <= 20m) riskLevel = "Low Risk";
+else if (updatedDti <= 30m) riskLevel = "Medium Risk";
+else if (updatedDti <= 40m) riskLevel = "High Risk";
+else riskLevel = "Unacceptable Risk";
