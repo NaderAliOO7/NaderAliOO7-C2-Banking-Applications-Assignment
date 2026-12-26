@@ -1,24 +1,18 @@
-﻿using System.Data;
-
-decimal openingBalance = 15000m;
+﻿decimal openingBalance = 15000m;
 decimal balance = openingBalance;
 decimal dailyLimit = 10000m;
-decimal dailyWithdrawn = 0m;
 decimal totalWithdrawn = 0m;
 decimal totalDeposited = 0m;
 
 int notes200 = 20;
 int notes100 = 30;
-
-
-
 int attemptsLeft = 3;
 bool isAuthenticated = false;
 
 while (attemptsLeft > 0 && !isAuthenticated)
 {
     Console.Write("Enter your PIN: ");
-    String? pin = Console.ReadLine();
+    string? pin = Console.ReadLine();
 
     if (pin == "1234")
     {
@@ -59,13 +53,13 @@ while (running)
         {
             Console.WriteLine("Invalid amount.");
         }
-        else if (amount % 100 != 0)
-        {
-            Console.WriteLine("Amount must be a multiple of 100.");
-        }
         else if (amount < 100)
         {
             Console.WriteLine("Minimum withdrawal is 100 EGP.");
+        }
+        else if (amount % 100 != 0)
+        {
+            Console.WriteLine("Amount must be a multiple of 100.");
         }
         else if (amount > 5000)
         {
@@ -75,7 +69,7 @@ while (running)
         {
             Console.WriteLine("Insufficient balance.");
         }
-        else if (amount > dailyLimit - dailyWithdrawn)
+        else if (amount > dailyLimit - totalWithdrawn)
         {
             Console.WriteLine("Daily withdrawal limit exceeded.");
         }
@@ -96,7 +90,6 @@ while (running)
                 notes200 -= need200;
                 notes100 -= need100;
                 balance -= amount;
-                dailyWithdrawn += amount;
                 totalWithdrawn += amount;
                 Console.WriteLine($"Take: {need200} x 200, {need100} x 100");
             }
@@ -169,8 +162,6 @@ while (running)
         else status = "Unchanged";
         Console.WriteLine($"Balance status  : {status}");
     }
-
-
     else
     {
         Console.WriteLine("Invalid choice. Please try again.");
