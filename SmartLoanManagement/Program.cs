@@ -83,7 +83,7 @@ string fullName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(rawName.Trim
 string email = rawEmail.Trim().ToLower();
 string provider = email.Substring(email.IndexOf('@') + 1);
 string maskedId = "**********" + nationalId.Substring(10);
-string reference = "LN-" + appDate.ToString("yyyyMMdd") + nationalId.Substring(10);
+string reference = "LN-" + appDate.ToString("yyyyMMdd") + "-" + nationalId.Substring(10);
 
 int age = appDate.Year - birthDate.Year;
 if (birthDate.AddYears(age) > appDate)
