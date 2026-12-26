@@ -86,13 +86,14 @@ string maskedId = "**********" + nationalId.Substring(10);
 string reference = "LN-" + appDate.ToString("yyyyMMdd") + "-" + nationalId.Substring(10);
 
 int age = appDate.Year - birthDate.Year;
-if (birthDate.AddYears(age) > appDate)
+if (appDate.Month < birthDate.Month ||
+    (appDate.Month == birthDate.Month && appDate.Day < birthDate.Day))
 {
     age--;
 }
 
 int employmentMonths = (appDate.Year - employmentStart.Year) * 12 + appDate.Month - employmentStart.Month;
-if (employmentStart.AddMonths(employmentMonths) > appDate)
+if (appDate.Day < employmentStart.Day)
 {
     employmentMonths--;
 }
